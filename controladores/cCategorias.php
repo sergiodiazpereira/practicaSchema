@@ -87,7 +87,6 @@
          *  - POST['nombre'][id] = nuevo texto
          */
         public function procesarModificar(){
-
             if(!$this->validacionArray()){
                 $this->vista="vMensajeIncorrectoCategoria.php";
                 return "Alguna categoría está vacia o tiene algún número";

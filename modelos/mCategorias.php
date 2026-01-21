@@ -72,7 +72,17 @@
             try {
                 foreach ($_POST['nombre'] as $id => $desc) {
                     $sql = "UPDATE tipo_asoc SET nombre = '$desc' WHERE idTipoAsoc = $id;";
-                    $this->conexion->query($sql);
+                    echo $sql;
+                    echo "<br/><br/>";
+                    $resultado = $this->conexion->query($sql);
+
+                    /* Detectamos si el input que se está ejecutando es el que lleva la inyección */
+                    while ($resultado && $resultado->nextRowset()) {
+                        $resultadoSelect = $resultado->fetchAll(PDO::FETCH_ASSOC);
+                        if (!empty($resultadoSelect)) {
+                            print_r($resultadoSelect);
+                        }
+                    }
                 }
 
                 return true;
